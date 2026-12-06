@@ -1,34 +1,78 @@
 namespace Logistica
 {
-    // ======================================================================
-    // PLACEHOLDER de la Tabla Hash del Integrante B (Fase 4): guia -> posicion.
-    // Encadenamiento separado. B lo sustituye conservando Insertar / Buscar.
-    // ======================================================================
+    // Indice de numeros de guia con Arbol Binario de Busqueda (Integrante B, Fase 4).
+    // Insertar / Buscar / Eliminar: O(log n) en promedio; O(n) si las llaves llegan ya ordenadas
+    // (el arbol se degenera en lista). Todas las operaciones son iterativas: no hay riesgo de
+    // desbordar la pila de llamadas aunque el arbol quede degenerado.
     public class IndiceGuias
     {
-        private class Nodo { public long Guia; public int Valor; public Nodo Sig; }
+        private class Nodo { public long Guia; public int Valor; public Nodo Izq, Der; }
 
-        private readonly Nodo[] _cubetas;
+        private Nodo _raiz;
+        private int _n;
 
-        public IndiceGuias(int m) { _cubetas = new Nodo[m]; }
+        public int Cantidad { get { return _n; } }
 
-        private int Hash(long g)
-        {
-            return (int)((((ulong)g * 11400714819323198485UL) >> 40) % (ulong)_cubetas.Length);
-        }
-
+        // Si la guia ya existe, actualiza su valor.
         public void Insertar(long guia, int valor)
         {
-            int h = Hash(guia);
-            _cubetas[h] = new Nodo { Guia = guia, Valor = valor, Sig = _cubetas[h] };
+            if (_raiz == null) { _raiz = new Nodo { Guia = guia, Valor = valor }; _n = 1; return; }
+            Nodo act = _raiz;
+            for (;;)
+            {
+                if (guia == act.Guia) { act.Valor = valor; return; }
+                if (guia < act.Guia)
+                {
+                    if (act.Izq == null) { act.Izq = new Nodo { Guia = guia, Valor = valor }; _n++; return; }
+                    act = act.Izq;
+                }
+                else
+                {
+                    if (act.Der == null) { act.Der = new Nodo { Guia = guia, Valor = valor }; _n++; return; }
+                    act = act.Der;
+                }
+            }
         }
 
-        public bool Buscar(long guia, out int valor)   // O(1) promedio
+        public bool Buscar(long guia, out int valor)
         {
-            for (Nodo a = _cubetas[Hash(guia)]; a != null; a = a.Sig)
-                if (a.Guia == guia) { valor = a.Valor; return true; }
+            Nodo act = _raiz;
+            while (act != null)
+            {
+                if (guia == act.Guia) { valor = act.Valor; return true; }
+                act = guia < act.Guia ? act.Izq : act.Der;
+            }
             valor = -1;
             return false;
+        }
+
+        // Tres casos: hoja, un hijo, dos hijos (se reemplaza por el sucesor inorden).
+        public bool Eliminar(long guia)
+        {
+            Nodo padre = null, act = _raiz;
+            while (act != null && act.Guia != guia)
+            {
+                padre = act;
+                act = guia < act.Guia ? act.Izq : act.Der;
+            }
+            if (act == null) return false;
+
+            if (act.Izq != null && act.Der != null)
+            {
+                Nodo padreSuc = act, suc = act.Der;
+                while (suc.Izq != null) { padreSuc = suc; suc = suc.Izq; }
+                act.Guia = suc.Guia;
+                act.Valor = suc.Valor;
+                padre = padreSuc;
+                act = suc;                       // ahora se borra el sucesor, que tiene a lo mas un hijo
+            }
+
+            Nodo hijo = act.Izq != null ? act.Izq : act.Der;
+            if (padre == null) _raiz = hijo;
+            else if (padre.Izq == act) padre.Izq = hijo;
+            else padre.Der = hijo;
+            _n--;
+            return true;
         }
     }
 }
