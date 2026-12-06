@@ -39,7 +39,7 @@ namespace Logistica
                 if (progreso != null) progreso.Report("Midiendo busquedas con n = " + n + " ...");
                 Aleatorio rnd = new Aleatorio((ulong)(999 + k));
                 long[] guias = new long[n];
-                IndiceGuias idx = new IndiceGuias(n * 2);
+                IndiceGuias idx = new IndiceGuias();
                 for (int i = 0; i < n; i++)
                 {
                     guias[i] = 100000000L + (long)(rnd.Siguiente() % 900000000UL);
