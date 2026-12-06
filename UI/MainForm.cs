@@ -19,6 +19,10 @@ namespace Logistica.UI
             AgregarPestana(tabs, "Flota y carga", new CargaControl());
             AgregarPestana(tabs, "Busqueda: indice vs secuencial", new BusquedaControl());
             AgregarPestana(tabs, "Ordenamiento (QuickSort)", new OrdenamientoControl());
+            ServicioPedidos servicio = new ServicioPedidos(8, false);
+            AgregarPestana(tabs, "Pedidos y despacho", new PedidosControl(servicio));
+            AgregarPestana(tabs, "Auditoria (Pila)", new AuditoriaControl(servicio));
+            AgregarPestana(tabs, "Catalogo (ABB)", new CatalogoControl(servicio));
             AgregarPestana(tabs, "Pruebas y memoria", new PruebasControl());
             Controls.Add(tabs);
         }
