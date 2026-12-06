@@ -17,7 +17,8 @@ namespace Logistica.UI
             Panel arriba = new Panel { Dock = DockStyle.Top, Height = 48 };
             Button btnPruebas = UIHelper.Boton(arriba, "Ejecutar pruebas de casos de borde", 10, 8, 250);
             Button btnMem = UIHelper.Boton(arriba, "Verificar memoria (GC)", 270, 8, 190);
-            _lblEstado = new Label { Location = new Point(480, 14), Size = new Size(500, 22), Font = new Font("Segoe UI", 9.5f, FontStyle.Bold) };
+            Button btnB = UIHelper.Boton(arriba, "Pruebas del modulo B", 470, 8, 190);
+            _lblEstado = new Label { Location = new Point(680, 14), Size = new Size(400, 22), Font = new Font("Segoe UI", 9.5f, FontStyle.Bold) };
             arriba.Controls.Add(_lblEstado);
             _salida = UIHelper.Consola();
 
@@ -30,6 +31,15 @@ namespace Logistica.UI
                 string texto = UIHelper.Capturar(() => { rc = PruebasA.Ejecutar(); });
                 _salida.Text = texto;
                 _lblEstado.Text = rc == 0 ? "Todas las pruebas pasaron" : "Hay pruebas con fallos";
+                _lblEstado.ForeColor = rc == 0 ? Color.SeaGreen : Color.Crimson;
+            };
+
+            btnB.Click += (s, e) =>
+            {
+                int rc = 0;
+                string texto = UIHelper.Capturar(() => { rc = PruebasB.Ejecutar(); });
+                _salida.Text = texto;
+                _lblEstado.Text = rc == 0 ? "Pruebas de B: todas pasaron" : "Pruebas de B: hay fallos";
                 _lblEstado.ForeColor = rc == 0 ? Color.SeaGreen : Color.Crimson;
             };
 
