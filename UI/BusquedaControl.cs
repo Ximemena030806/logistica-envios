@@ -26,7 +26,7 @@ namespace Logistica.UI
             _lblEstado = new Label { Location = new Point(600, 14), Size = new Size(400, 22) };
             arriba.Controls.Add(_lblEstado);
 
-            _lv = UIHelper.Lista(new[] { "n (paquetes)", "Secuencial O(n) us/busq", "Indice O(1) us/busq", "Aceleracion" }, new[] { 110, 170, 160, 110 });
+            _lv = UIHelper.Lista(new[] { "n (paquetes)", "Secuencial O(n) us/busq", "Indice ABB O(log n) us/busq", "Aceleracion" }, new[] { 110, 170, 160, 110 });
             _lv.Dock = DockStyle.Top; _lv.Height = 110;
             _graf = new GraficaLineas { Dock = DockStyle.Fill, Titulo = "Tiempo por busqueda: secuencial vs indice (escala logaritmica)", EjeX = "n (paquetes)", EjeY = "microsegundos por busqueda", EscalaLog = true };
 
@@ -70,7 +70,7 @@ namespace Logistica.UI
                 double acel = _res.IndiceUs[i] > 0 ? _res.SecuencialUs[i] / _res.IndiceUs[i] : 0;
                 _lv.Items.Add(new ListViewItem(new[] { _res.N[i].ToString("N0"), _res.SecuencialUs[i].ToString("F3"), _res.IndiceUs[i].ToString("F4"), acel.ToString("N0") + "x" }));
             }
-            _graf.Datos(xs, new[] { _res.SecuencialUs, _res.IndiceUs }, new[] { "Secuencial O(n)", "Indice hash O(1)" }, new[] { false, false });
+            _graf.Datos(xs, new[] { _res.SecuencialUs, _res.IndiceUs }, new[] { "Secuencial O(n)", "Indice ABB O(log n)" }, new[] { false, false });
             _btnPng.Enabled = _btnCsv.Enabled = true;
         }
     }
