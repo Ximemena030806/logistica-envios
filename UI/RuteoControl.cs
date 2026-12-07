@@ -144,7 +144,7 @@ namespace Logistica.UI
             for (int i = 0; i < len; i++) ruta += _g.Nodo(camino[i]).Nombre + (i + 1 < len ? " -> " : "");
             _lblRes.ForeColor = Color.SeaGreen;
             _lblRes.Text = "Distancia minima: " + r.Dist[d].ToString("F1") + " km";
-            _txtTraza.Text = salida + "\r\nRuta optima: " + ruta + "\r\nDistancia total: " + r.Dist[d].ToString("F1") + " km\r\n";
+            _txtTraza.Text = salida + "\r\nRuta optima: " + ruta + "\r\nDistancia total: " + r.Dist[d].ToString("F1") + " km\r\n\r\n" + HojaRuta.Construir(_g, r, d);
         }
     }
 }
